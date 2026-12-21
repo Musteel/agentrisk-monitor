@@ -1,0 +1,22 @@
+# Local trajectories, predictions, budgets and credentials
+/data/
+/runs/
+/outputs/
+*.jsonl
+!examples/*.jsonl
+.env
+.env.*
+*.pem
+*.key
+
+# Python
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
