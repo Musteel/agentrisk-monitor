@@ -5,7 +5,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Annotated
 
-from pydantic import Field, PositiveInt, field_validator
+from pydantic import Field, PositiveInt
 
 from .data import write_json
 from .schema import Record
@@ -20,13 +20,6 @@ class Rates(Record):
     # Must cover ALL billable tokens including the template and schema.
     input_ceiling: PositiveInt = Field(le=10000000)
     max_tokens: PositiveInt = Field(default=384, le=1000000)
-
-    @field_validator("input_ceiling", "max_tokens")
-    @classmethod
-    def check_limit(cls, value):
-        if value <= 0:
-            raise ValueError("token bounds must be positive")
-        return value
 
     @classmethod
     def from_env(cls, cap: str):

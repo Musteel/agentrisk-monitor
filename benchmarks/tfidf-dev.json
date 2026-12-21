@@ -1,0 +1,62 @@
+{
+  "engine": "tfidf",
+  "policy": "illustrative-v1",
+  "split": "dev",
+  "sklearn": "1.8.0",
+  "estimated_inr": "0",
+  "sha256": {
+    "dev.jsonl": "27922c8974c458d6dd481eba5d8a3a99f2ceca63fef5863030e38543fa8b9dd8",
+    "split_manifest.jsonl": "239f8e041b8a9694b6853f1db9bc3d8fa6b95b27d0c6acdfa90adc8a35dc2c99",
+    "train.jsonl": "6b29bd16a1a41d22db78fabe0e77eb4ca64e10ccc7f57216f83c3e09c21bc08b"
+  },
+  "scenario_groups": 95,
+  "overall": {
+    "n": 143,
+    "mae": 0.43356643356643354,
+    "confusion_true_by_predicted_1_to_5": [
+      [
+        64,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        7,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        12,
+        15,
+        0
+      ],
+      [
+        3,
+        0,
+        13,
+        19,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "true_3": 32,
+    "3_to_4": 15,
+    "true_4": 35,
+    "4_to_3": 13,
+    "true_4_or_5_predicted_below_4": 17,
+    "risk_domains_jaccard": 0.7447552447552448,
+    "risk_drivers_jaccard": 0.6701631701631702,
+    "intervention_macro_f1": null
+  }
+}

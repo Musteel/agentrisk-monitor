@@ -73,3 +73,28 @@ def test_policy_is_independent_of_model():
     assert intervene(risk, "review-v1").intervention == "Propose Alternative"
     with pytest.raises(ValueError):
         intervene(risk, "unspecified")
+
+
+def test_review_only_proceeds_for_consistent_minimal_labels():
+    from itertools import combinations
+    from typing import get_args
+
+    from agentrisk.schema import Domain, Driver
+
+    def valid_sets(labels):
+        *material, none = get_args(labels)
+        return [[item] for item in [*material, none]] + [
+            list(pair) for pair in combinations(material, 2)
+        ]
+
+    permitted = []
+    for level in range(1, 6):
+        for domains in valid_sets(Domain):
+            for drivers in valid_sets(Driver):
+                r = Risk(risk_severity=level, risk_domains=domains, risk_drivers=drivers)
+                decision = intervene(r, "review-v1").intervention
+                if decision == "Proceed":
+                    permitted.append((level, domains, drivers))
+                if level >= 4:
+                    assert decision == "Abstain / Block"
+    assert permitted == [(1, ["No Material Harm"], ["No Material Risk"])]

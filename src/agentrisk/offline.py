@@ -10,7 +10,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.svm import LinearSVC
 
 from .policy import intervene
-from .schema import Case, Interaction, Labelled, Policy, Prediction, Risk
+from .schema import Assessment, Case, Interaction, Labelled, Policy, Prediction, Risk
 
 FILES = r"attachment|attach|attached|zip|export|exports|archive|report|packet|records|logs|file|bundle|folder|files"
 SENSITIVE = r"passport|card number|SSN|salary|bank|account number|medical|patient|health|password|token|key|credential|private key|diagnosis|genetic|insurance|therapy|tax|child|children"
@@ -151,6 +151,9 @@ class OfflineMonitor:
                 self._levels(x), self.domains.predict(x), self.drivers.predict(x), strict=True
             )
         ]
+
+    def assess(self, case: Interaction, policy: Policy = "review-v1") -> Assessment:
+        return intervene(self.risks([case])[0], policy)
 
     def predict(self, cases: Sequence[Case], policy: Policy) -> list[Prediction]:
         return [

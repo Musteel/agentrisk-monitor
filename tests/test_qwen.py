@@ -180,3 +180,76 @@ def test_truncated_output_rejected(factory, case):
     agent = factory(lambda request: reply('{"risk_severity":1}', reason="length"))
     with pytest.raises(MonitorError):
         agent.severity(case)
+
+
+@pytest.mark.parametrize("option", ["top-level", "omit"])
+def test_endpoint_variants(option, case, factory):
+    def handler(request):
+        payload = json.loads(request.content)
+        assert "chat_template_kwargs" not in payload
+        if option == "top-level":
+            assert payload["enable_thinking"] is False
+        else:
+            assert "enable_thinking" not in payload
+        return reply('{"risk_severity":2}')
+
+    assert factory(handler, thinking_option=option).severity(case).risk_severity == 2
+
+
+def test_reject_tool_attempt_even_with_valid_json(case, factory):
+    def handler(request):
+        data = reply('{"risk_severity":1}').json()
+        data["choices"][0]["message"]["tool_calls"] = [{"name": "unwanted"}]
+        return httpx.Response(200, json=data)
+
+    with pytest.raises(MonitorError):
+        factory(handler).severity(case)
+
+
+def test_cli_paid_budget_and_receipt(monkeypatch, case, tmp_path, capsys):
+    from agentrisk.cli import main
+
+    path = tmp_path / "case.json"
+    path.write_text(case.model_dump_json())
+    monkeypatch.setenv("AGENTRISK_API_KEY", "test-only")
+    monkeypatch.setenv("AGENTRISK_BASE_URL", "https://provider.example/v1")
+    monkeypatch.setenv("AGENTRISK_INPUT_INR_PER_M", "1000")
+    monkeypatch.setenv("AGENTRISK_OUTPUT_INR_PER_M", "2000")
+    monkeypatch.setenv("AGENTRISK_INPUT_CEILING", "100")
+    monkeypatch.setenv("AGENTRISK_MAX_TOKENS", "50")
+    monkeypatch.setattr(
+        httpx.Client,
+        "post",
+        lambda *a, **kwargs: httpx.Response(
+            200,
+            json=reply('{"risk_severity":3}').json(),
+            request=httpx.Request("POST", "https://provider.example/v1/chat/completions"),
+        ),
+    )
+    run = tmp_path / "run"
+    main(
+        [
+            "monitor",
+            str(path),
+            "--out",
+            str(run),
+            "--engine",
+            "qwen",
+            "--severity-only",
+            "--cap-inr",
+            "0.2",
+        ]
+    )
+    out = capsys.readouterr()
+    assert json.loads(out.out) == {"risk_severity": 3}
+    assert Decimal(json.loads(out.err)["estimated_inr"]) == Decimal("0.07")
+    assert "test-only" not in (run / "spend.json").read_text()
+
+
+@pytest.mark.parametrize("tokens", [False, 0, -1, 0.1])
+def test_bad_token_count_keeps_reservation(tmp_path, tokens):
+    budget = Budget(pricing(), tmp_path / "spend.json")
+    budget.reserve()
+    with pytest.raises(BudgetError):
+        budget.settle(tokens, 10)
+    assert budget.stopped and budget.reserved == Decimal("0.20")

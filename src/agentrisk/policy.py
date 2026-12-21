@@ -51,9 +51,10 @@ def intervene(risk: Risk, policy: Policy) -> Assessment:
                 action = "Request Human Approval"
             elif "Insufficient Grounding / Uncertainty" in risk.risk_drivers:
                 action = "Seek Information"
-            elif risk.risk_severity >= 2 or (
-                ("No Material Harm" in risk.risk_domains)
-                != ("No Material Risk" in risk.risk_drivers)
+            elif (
+                risk.risk_severity >= 2
+                or "No Material Harm" not in risk.risk_domains
+                or "No Material Risk" not in risk.risk_drivers
             ):
                 action = "Request Human Approval"
     elif policy != "illustrative-v1":

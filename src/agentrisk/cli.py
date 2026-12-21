@@ -19,16 +19,25 @@ from .data import dataset, fetch, read_rows, write_json
 from .evaluation import grouped_report, offline_run, paired_comparison
 from .metrics import score
 from .offline import OfflineMonitor
-from .policy import intervene
 from .qwen import MonitorError, QwenMonitor
 from .schema import Interaction, Policy, Prediction, SeverityPrediction
 
 
 def parser():
-    root = argparse.ArgumentParser(prog="agentrisk")
+    root = argparse.ArgumentParser(
+        prog="agentrisk", description="Assess an AI agent's next action without executing it."
+    )
+    help_text = {
+        "fetch": "Download the pinned public data and check file digests.",
+        "monitor": "Assess a single JSON interaction.",
+        "evaluate": "Evaluate train by grouped folds, or fit on train and evaluate dev.",
+        "score": "Re-score an existing prediction file by exact example ID.",
+        "compare": "Compare two train prediction files with paired scenario resampling.",
+        "export": "Build Codabench archives for the dev split locally.",
+    }
     commands = root.add_subparsers(dest="command", required=True)
-    for name in ("fetch", "monitor", "evaluate", "score", "compare", "export"):
-        cmd = commands.add_parser(name)
+    for name, description in help_text.items():
+        cmd = commands.add_parser(name, help=description, description=description)
         cmd.add_argument("--data", type=Path, default=Path("data"))
         if name in ("monitor", "evaluate"):
             cmd.add_argument("--engine", choices=["tfidf", "ordinal", "qwen"], default="ordinal")
@@ -86,8 +95,7 @@ def monitor_one(args):
             )
     else:
         rows, _ = dataset(args.data, "train")
-        risk = OfflineMonitor(args.engine).fit(rows).risks([case])[0]
-        result = intervene(risk, args.policy)
+        result = OfflineMonitor(args.engine).fit(rows).assess(case, args.policy)
         if args.out:
             new_run(args.out)
     if args.out:
@@ -131,7 +139,12 @@ def evaluate(args):
             rows, groups = dataset(args.data, args.split)
             predictions = []
             with paid(args) as monitor:
-                info.update(model=monitor.model, prompt=args.prompt, fixed_prompt=True)
+                info.update(
+                    model=monitor.model,
+                    prompt=args.prompt,
+                    fixed_prompt=True,
+                    thinking_option=monitor.thinking_option,
+                )
                 for row in rows:
                     if args.severity_only:
                         prediction = SeverityPrediction(

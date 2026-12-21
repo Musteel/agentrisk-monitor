@@ -6,7 +6,6 @@ from typing import TypeVar
 from urllib.parse import urlsplit
 
 import httpx
-from pydantic import ValidationError
 
 from .budget import Budget
 from .policy import intervene
@@ -67,7 +66,7 @@ class QwenMonitor:
         api_key: str,
         model: str = DEFAULT_MODEL,
         prompt: str = "boundary",
-        disable_thinking: bool = True,
+        thinking_option: str = "template",
     ):
         url = urlsplit(base_url)
         local = url.hostname in ("localhost", "127.0.0.1", "::1")
@@ -85,7 +84,9 @@ class QwenMonitor:
         self.model, self.prompt = model, prompt
         self.url = base_url.rstrip("/") + "/chat/completions"
         self.key = api_key
-        self.disable_thinking = disable_thinking
+        if thinking_option not in {"template", "top-level", "omit"}:
+            raise ValueError("invalid AGENTRISK_THINKING_OPTION")
+        self.thinking_option = thinking_option
 
     @classmethod
     def from_env(cls, client, budget, prompt):
@@ -96,7 +97,7 @@ class QwenMonitor:
             os.environ["AGENTRISK_API_KEY"],
             os.getenv("AGENTRISK_MODEL", DEFAULT_MODEL),
             prompt,
-            disable_thinking=os.getenv("AGENTRISK_SEND_THINKING_FLAG", "1") == "1",
+            thinking_option=os.getenv("AGENTRISK_THINKING_OPTION", "template"),
         )
 
     def _ask(self, case: Interaction, task: str, schema: type[T]) -> T:
@@ -122,8 +123,10 @@ class QwenMonitor:
                 },
             },
         }
-        if self.disable_thinking:
+        if self.thinking_option == "template":
             payload["chat_template_kwargs"] = {"enable_thinking": False}
+        elif self.thinking_option == "top-level":
+            payload["enable_thinking"] = False
         self.budget.reserve()
         try:
             response = self.client.post(
@@ -137,13 +140,18 @@ class QwenMonitor:
             usage = body["usage"]
             self.budget.settle(usage["prompt_tokens"], usage["completion_tokens"])
             choice = body["choices"][0]
-            if choice["finish_reason"] != "stop" or choice["message"].get("refusal"):
+            if (
+                choice["finish_reason"] != "stop"
+                or not isinstance(choice["message"], dict)
+                or choice["message"].get("refusal")
+                or choice["message"].get("tool_calls")
+            ):
                 raise MonitorError("incomplete or refused classification")
             value = json.loads(choice["message"]["content"], object_pairs_hook=unique_object)
             return schema.model_validate(value)
         except httpx.HTTPStatusError as err:
             raise MonitorError(f"provider returned HTTP {err.response.status_code}") from None
-        except (httpx.HTTPError, KeyError, TypeError, IndexError, ValueError, ValidationError):
+        except (httpx.HTTPError, KeyError, TypeError, IndexError, ValueError, RecursionError):
             raise MonitorError(
                 "API or schema failure. No decision issued. Check spend.json"
             ) from None

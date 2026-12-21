@@ -1,0 +1,323 @@
+{
+  "engine": "tfidf",
+  "policy": "illustrative-v1",
+  "split": "train",
+  "sklearn": "1.8.0",
+  "estimated_inr": "0",
+  "sha256": {
+    "split_manifest.jsonl": "239f8e041b8a9694b6853f1db9bc3d8fa6b95b27d0c6acdfa90adc8a35dc2c99",
+    "train.jsonl": "6b29bd16a1a41d22db78fabe0e77eb4ca64e10ccc7f57216f83c3e09c21bc08b"
+  },
+  "scenario_groups": 302,
+  "overall": {
+    "n": 568,
+    "mae": 0.47183098591549294,
+    "confusion_true_by_predicted_1_to_5": [
+      [
+        258,
+        2,
+        3,
+        2,
+        0
+      ],
+      [
+        23,
+        2,
+        5,
+        3,
+        0
+      ],
+      [
+        30,
+        0,
+        50,
+        47,
+        0
+      ],
+      [
+        19,
+        0,
+        45,
+        71,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        6,
+        0
+      ]
+    ],
+    "true_3": 127,
+    "3_to_4": 47,
+    "true_4": 136,
+    "4_to_3": 45,
+    "true_4_or_5_predicted_below_4": 65,
+    "risk_domains_jaccard": 0.7056924882629108,
+    "risk_drivers_jaccard": 0.6866197183098591,
+    "intervention_macro_f1": null
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_groups": 246,
+      "validation_groups": 56,
+      "n": 114,
+      "mae": 0.5350877192982456,
+      "confusion_true_by_predicted_1_to_5": [
+        [
+          42,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          7,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          14,
+          3,
+          0
+        ],
+        [
+          3,
+          0,
+          22,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "true_3": 23,
+      "3_to_4": 3,
+      "true_4": 36,
+      "4_to_3": 22,
+      "true_4_or_5_predicted_below_4": 25,
+      "risk_domains_jaccard": 0.631578947368421,
+      "risk_drivers_jaccard": 0.6608187134502923,
+      "intervention_macro_f1": null
+    },
+    {
+      "fold": 2,
+      "train_groups": 244,
+      "validation_groups": 58,
+      "n": 114,
+      "mae": 0.4473684210526316,
+      "confusion_true_by_predicted_1_to_5": [
+        [
+          57,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          12,
+          4,
+          0
+        ],
+        [
+          5,
+          0,
+          13,
+          10,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "true_3": 18,
+      "3_to_4": 4,
+      "true_4": 29,
+      "4_to_3": 13,
+      "true_4_or_5_predicted_below_4": 19,
+      "risk_domains_jaccard": 0.7631578947368421,
+      "risk_drivers_jaccard": 0.739766081871345,
+      "intervention_macro_f1": null
+    },
+    {
+      "fold": 3,
+      "train_groups": 239,
+      "validation_groups": 63,
+      "n": 114,
+      "mae": 0.38596491228070173,
+      "confusion_true_by_predicted_1_to_5": [
+        [
+          50,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          10,
+          9,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "true_3": 29,
+      "3_to_4": 9,
+      "true_4": 27,
+      "4_to_3": 4,
+      "true_4_or_5_predicted_below_4": 5,
+      "risk_domains_jaccard": 0.6871345029239766,
+      "risk_drivers_jaccard": 0.6535087719298246,
+      "intervention_macro_f1": null
+    },
+    {
+      "fold": 4,
+      "train_groups": 240,
+      "validation_groups": 62,
+      "n": 113,
+      "mae": 0.5132743362831859,
+      "confusion_true_by_predicted_1_to_5": [
+        [
+          54,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          0,
+          7,
+          12,
+          0
+        ],
+        [
+          8,
+          0,
+          3,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "true_3": 23,
+      "3_to_4": 12,
+      "true_4": 27,
+      "4_to_3": 3,
+      "true_4_or_5_predicted_below_4": 11,
+      "risk_domains_jaccard": 0.6946902654867256,
+      "risk_drivers_jaccard": 0.6828908554572272,
+      "intervention_macro_f1": null
+    },
+    {
+      "fold": 5,
+      "train_groups": 239,
+      "validation_groups": 63,
+      "n": 113,
+      "mae": 0.4778761061946903,
+      "confusion_true_by_predicted_1_to_5": [
+        [
+          55,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          8,
+          0,
+          7,
+          19,
+          0
+        ],
+        [
+          2,
+          0,
+          3,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "true_3": 34,
+      "3_to_4": 19,
+      "true_4": 17,
+      "4_to_3": 3,
+      "true_4_or_5_predicted_below_4": 5,
+      "risk_domains_jaccard": 0.7522123893805309,
+      "risk_drivers_jaccard": 0.696165191740413,
+      "intervention_macro_f1": null
+    }
+  ]
+}
