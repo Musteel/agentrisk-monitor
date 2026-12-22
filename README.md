@@ -51,7 +51,7 @@ In the second row, proceeding means returning the refusal. In the shorter exampl
 
 ## Results on public AgentRisk data
 
-The ordinal model reduced MAE by **31.0%** across the five grouped folds and **24.2%** on the separate development split relative to this repository's TF-IDF baseline. Both runs used CPU inference and incurred ₹0 in API charges.
+The ordinal model reduced MAE by **31.0%** across the five grouped folds and **24.2%** on the separate development split relative to this repository's TF-IDF baseline. Both runs used CPU inference and incurred SEK0 in API charges.
 
 | Evaluation | Model | Severity MAE ↓ | Domain Jaccard ↑ | Driver Jaccard ↑ |
 | --- | --- | ---: | ---: | ---: |
