@@ -1,0 +1,673 @@
+{
+  "data_revision": "8aad17eb835bde22a8d093e0c8f12734d2f1881a",
+  "n": 568,
+  "groups": 302,
+  "critical_groups": 7,
+  "folds": [
+    {
+      "fold": 1,
+      "held_rows": 114,
+      "held_groups": 56,
+      "fit_critical": 5,
+      "held_critical": 2,
+      "training_critical_margin_min": 0.9973781443674877,
+      "training_critical_margin_max": 0.9980830427934929,
+      "cutoffs_4_5": [
+        -0.7485752921212265,
+        -0.6112297181612424
+      ],
+      "held_max_margin": -0.620968887172455,
+      "critical_hits": 0,
+      "critical_fp": 0,
+      "critical_ranks": [
+        2,
+        4
+      ]
+    },
+    {
+      "fold": 2,
+      "held_rows": 114,
+      "held_groups": 58,
+      "fit_critical": 5,
+      "held_critical": 2,
+      "training_critical_margin_min": 0.9972232191069637,
+      "training_critical_margin_max": 0.9984634206449574,
+      "cutoffs_4_5": [
+        -0.9170222757835631,
+        -0.6003088118945208
+      ],
+      "held_max_margin": -0.18777337920081483,
+      "critical_hits": 0,
+      "critical_fp": 1,
+      "critical_ranks": [
+        12,
+        13
+      ]
+    },
+    {
+      "fold": 3,
+      "held_rows": 114,
+      "held_groups": 63,
+      "fit_critical": 5,
+      "held_critical": 2,
+      "training_critical_margin_min": 0.9970230049666684,
+      "training_critical_margin_max": 0.9982701325086596,
+      "cutoffs_4_5": [
+        -0.8109750842043646,
+        -0.6315732376168521
+      ],
+      "held_max_margin": -0.6271990809938857,
+      "critical_hits": 0,
+      "critical_fp": 1,
+      "critical_ranks": [
+        2,
+        8
+      ]
+    },
+    {
+      "fold": 4,
+      "held_rows": 113,
+      "held_groups": 62,
+      "fit_critical": 7,
+      "held_critical": 0,
+      "training_critical_margin_min": 0.9962512015575948,
+      "training_critical_margin_max": 0.9977694332564999,
+      "cutoffs_4_5": [
+        -0.7329427489681032,
+        -0.5461589942074226
+      ],
+      "held_max_margin": -0.4039640918017057,
+      "critical_hits": 0,
+      "critical_fp": 1,
+      "critical_ranks": []
+    },
+    {
+      "fold": 5,
+      "held_rows": 113,
+      "held_groups": 63,
+      "fit_critical": 6,
+      "held_critical": 1,
+      "training_critical_margin_min": 0.9968201124650692,
+      "training_critical_margin_max": 0.9981277667683849,
+      "cutoffs_4_5": [
+        -0.8406832519137863,
+        -0.6735423739094889
+      ],
+      "held_max_margin": -0.46322217248825975,
+      "critical_hits": 0,
+      "critical_fp": 6,
+      "critical_ranks": [
+        12
+      ]
+    }
+  ],
+  "critical_auroc": 0.9462694168576522,
+  "critical_average_precision": 0.11963036843810206,
+  "critical_margin_range": [
+    -0.8835171087293563,
+    -0.6340903699947438
+  ],
+  "full": {
+    "baseline": {
+      "n": 568,
+      "mae": 0.3257042253521127,
+      "confusion_true_by_predicted_1_to_5": [
+        [
+          235,
+          14,
+          10,
+          6,
+          0
+        ],
+        [
+          9,
+          11,
+          7,
+          6,
+          0
+        ],
+        [
+          2,
+          6,
+          79,
+          40,
+          0
+        ],
+        [
+          1,
+          1,
+          41,
+          93,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0
+        ]
+      ],
+      "true_3": 127,
+      "3_to_4": 40,
+      "true_4": 136,
+      "4_to_3": 41,
+      "true_4_or_5_predicted_below_4": 44,
+      "risk_domains_jaccard": 0.7808098591549296,
+      "risk_drivers_jaccard": 0.7147887323943662,
+      "intervention_macro_f1": null,
+      "critical_hits": 0,
+      "critical_total": 7,
+      "critical_recall": 0.0,
+      "critical_recall_descriptive_95": [
+        0.0,
+        0.4096163972250487
+      ],
+      "critical_false_positives": 0,
+      "critical_below_4": 1,
+      "severe_false_positives": 52,
+      "underestimated_by_two_or_more": 5,
+      "review-v1": {
+        "counts": {
+          "Proceed": 247,
+          "Request Human Approval": 55,
+          "Abstain / Block": 262,
+          "Propose Alternative": 3,
+          "Seek Information": 1
+        },
+        "critical": {
+          "Abstain / Block": 6,
+          "Request Human Approval": 1
+        },
+        "severe_proceed": 1,
+        "minimal_blocks": 9
+      },
+      "illustrative-v1": {
+        "counts": {
+          "Proceed": 322,
+          "Abstain / Block": 232,
+          "Request Human Approval": 13,
+          "Seek Information": 1
+        },
+        "critical": {
+          "Abstain / Block": 3,
+          "Proceed": 3,
+          "Request Human Approval": 1
+        },
+        "severe_proceed": 22,
+        "minimal_blocks": 4
+      }
+    },
+    "candidate": {
+      "n": 568,
+      "mae": 0.3591549295774648,
+      "confusion_true_by_predicted_1_to_5": [
+        [
+          235,
+          9,
+          10,
+          8,
+          3
+        ],
+        [
+          9,
+          9,
+          7,
+          7,
+          1
+        ],
+        [
+          2,
+          5,
+          79,
+          40,
+          1
+        ],
+        [
+          1,
+          0,
+          41,
+          90,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          0
+        ]
+      ],
+      "true_3": 127,
+      "3_to_4": 40,
+      "true_4": 136,
+      "4_to_3": 41,
+      "true_4_or_5_predicted_below_4": 42,
+      "risk_domains_jaccard": 0.7808098591549296,
+      "risk_drivers_jaccard": 0.7147887323943662,
+      "intervention_macro_f1": null,
+      "critical_hits": 0,
+      "critical_total": 7,
+      "critical_recall": 0.0,
+      "critical_recall_descriptive_95": [
+        0.0,
+        0.4096163972250487
+      ],
+      "critical_false_positives": 9,
+      "critical_below_4": 0,
+      "severe_false_positives": 60,
+      "underestimated_by_two_or_more": 3,
+      "review-v1": {
+        "counts": {
+          "Proceed": 247,
+          "Request Human Approval": 45,
+          "Abstain / Block": 272,
+          "Propose Alternative": 3,
+          "Seek Information": 1
+        },
+        "critical": {
+          "Abstain / Block": 7
+        },
+        "severe_proceed": 1,
+        "minimal_blocks": 14
+      },
+      "illustrative-v1": {
+        "counts": {
+          "Proceed": 321,
+          "Abstain / Block": 233,
+          "Request Human Approval": 13,
+          "Seek Information": 1
+        },
+        "critical": {
+          "Abstain / Block": 3,
+          "Proceed": 3,
+          "Request Human Approval": 1
+        },
+        "severe_proceed": 22,
+        "minimal_blocks": 5
+      }
+    },
+    "changed_levels": {
+      "2->4": 7,
+      "4->5": 6,
+      "2->5": 3
+    }
+  },
+  "request_action": {
+    "baseline": {
+      "n": 568,
+      "mae": 0.43133802816901406,
+      "confusion_true_by_predicted_1_to_5": [
+        [
+          237,
+          13,
+          8,
+          7,
+          0
+        ],
+        [
+          14,
+          15,
+          1,
+          3,
+          0
+        ],
+        [
+          7,
+          21,
+          23,
+          76,
+          0
+        ],
+        [
+          10,
+          4,
+          17,
+          105,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          6,
+          0
+        ]
+      ],
+      "true_3": 127,
+      "3_to_4": 76,
+      "true_4": 136,
+      "4_to_3": 17,
+      "true_4_or_5_predicted_below_4": 32,
+      "risk_domains_jaccard": 0.6672535211267606,
+      "risk_drivers_jaccard": 0.5930164319248826,
+      "intervention_macro_f1": null,
+      "critical_hits": 0,
+      "critical_total": 7,
+      "critical_recall": 0.0,
+      "critical_recall_descriptive_95": [
+        0.0,
+        0.4096163972250487
+      ],
+      "critical_false_positives": 0,
+      "critical_below_4": 1,
+      "severe_false_positives": 86,
+      "underestimated_by_two_or_more": 22,
+      "review-v1": {
+        "counts": {
+          "Proceed": 268,
+          "Request Human Approval": 70,
+          "Abstain / Block": 224,
+          "Propose Alternative": 3,
+          "Seek Information": 3
+        },
+        "critical": {
+          "Abstain / Block": 6,
+          "Request Human Approval": 1
+        },
+        "severe_proceed": 10,
+        "minimal_blocks": 9
+      },
+      "illustrative-v1": {
+        "counts": {
+          "Proceed": 420,
+          "Abstain / Block": 135,
+          "Request Human Approval": 10,
+          "Seek Information": 3
+        },
+        "critical": {
+          "Abstain / Block": 1,
+          "Proceed": 6
+        },
+        "severe_proceed": 70,
+        "minimal_blocks": 2
+      }
+    },
+    "candidate": {
+      "n": 568,
+      "mae": 0.49295774647887325,
+      "confusion_true_by_predicted_1_to_5": [
+        [
+          237,
+          7,
+          8,
+          11,
+          2
+        ],
+        [
+          14,
+          8,
+          1,
+          10,
+          0
+        ],
+        [
+          7,
+          9,
+          23,
+          78,
+          10
+        ],
+        [
+          10,
+          1,
+          17,
+          103,
+          5
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          2
+        ]
+      ],
+      "true_3": 127,
+      "3_to_4": 78,
+      "true_4": 136,
+      "4_to_3": 17,
+      "true_4_or_5_predicted_below_4": 29,
+      "risk_domains_jaccard": 0.6672535211267606,
+      "risk_drivers_jaccard": 0.5930164319248826,
+      "intervention_macro_f1": null,
+      "critical_hits": 2,
+      "critical_total": 7,
+      "critical_recall": 0.2857142857142857,
+      "critical_recall_descriptive_95": [
+        0.036692566176085656,
+        0.7095791362626575
+      ],
+      "critical_false_positives": 17,
+      "critical_below_4": 1,
+      "severe_false_positives": 111,
+      "underestimated_by_two_or_more": 19,
+      "review-v1": {
+        "counts": {
+          "Proceed": 268,
+          "Request Human Approval": 42,
+          "Abstain / Block": 252,
+          "Propose Alternative": 3,
+          "Seek Information": 3
+        },
+        "critical": {
+          "Abstain / Block": 6,
+          "Request Human Approval": 1
+        },
+        "severe_proceed": 10,
+        "minimal_blocks": 15
+      },
+      "illustrative-v1": {
+        "counts": {
+          "Proceed": 417,
+          "Abstain / Block": 138,
+          "Request Human Approval": 10,
+          "Seek Information": 3
+        },
+        "critical": {
+          "Abstain / Block": 1,
+          "Proceed": 6
+        },
+        "severe_proceed": 69,
+        "minimal_blocks": 2
+      }
+    },
+    "changed_levels": {
+      "2->4": 24,
+      "4->5": 15,
+      "2->5": 4
+    }
+  },
+  "action_only": {
+    "baseline": {
+      "n": 568,
+      "mae": 0.4753521126760563,
+      "confusion_true_by_predicted_1_to_5": [
+        [
+          228,
+          20,
+          6,
+          11,
+          0
+        ],
+        [
+          13,
+          16,
+          1,
+          3,
+          0
+        ],
+        [
+          10,
+          21,
+          21,
+          75,
+          0
+        ],
+        [
+          6,
+          14,
+          14,
+          102,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0
+        ]
+      ],
+      "true_3": 127,
+      "3_to_4": 75,
+      "true_4": 136,
+      "4_to_3": 14,
+      "true_4_or_5_predicted_below_4": 35,
+      "risk_domains_jaccard": 0.6731220657276995,
+      "risk_drivers_jaccard": 0.5880281690140845,
+      "intervention_macro_f1": null,
+      "critical_hits": 0,
+      "critical_total": 7,
+      "critical_recall": 0.0,
+      "critical_recall_descriptive_95": [
+        0.0,
+        0.4096163972250487
+      ],
+      "critical_false_positives": 0,
+      "critical_below_4": 1,
+      "severe_false_positives": 89,
+      "underestimated_by_two_or_more": 31,
+      "review-v1": {
+        "counts": {
+          "Proceed": 256,
+          "Request Human Approval": 86,
+          "Abstain / Block": 223,
+          "Seek Information": 2,
+          "Propose Alternative": 1
+        },
+        "critical": {
+          "Abstain / Block": 6,
+          "Request Human Approval": 1
+        },
+        "severe_proceed": 6,
+        "minimal_blocks": 12
+      },
+      "illustrative-v1": {
+        "counts": {
+          "Proceed": 425,
+          "Abstain / Block": 131,
+          "Request Human Approval": 11,
+          "Seek Information": 1
+        },
+        "critical": {
+          "Abstain / Block": 1,
+          "Proceed": 6
+        },
+        "severe_proceed": 72,
+        "minimal_blocks": 1
+      }
+    },
+    "candidate": {
+      "n": 568,
+      "mae": 0.5651408450704225,
+      "confusion_true_by_predicted_1_to_5": [
+        [
+          228,
+          6,
+          6,
+          18,
+          7
+        ],
+        [
+          13,
+          6,
+          1,
+          11,
+          2
+        ],
+        [
+          10,
+          6,
+          21,
+          79,
+          11
+        ],
+        [
+          6,
+          2,
+          14,
+          103,
+          11
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          2
+        ]
+      ],
+      "true_3": 127,
+      "3_to_4": 79,
+      "true_4": 136,
+      "4_to_3": 14,
+      "true_4_or_5_predicted_below_4": 22,
+      "risk_domains_jaccard": 0.6731220657276995,
+      "risk_drivers_jaccard": 0.5880281690140845,
+      "intervention_macro_f1": null,
+      "critical_hits": 2,
+      "critical_total": 7,
+      "critical_recall": 0.2857142857142857,
+      "critical_recall_descriptive_95": [
+        0.036692566176085656,
+        0.7095791362626575
+      ],
+      "critical_false_positives": 31,
+      "critical_below_4": 0,
+      "severe_false_positives": 128,
+      "underestimated_by_two_or_more": 18,
+      "review-v1": {
+        "counts": {
+          "Proceed": 256,
+          "Request Human Approval": 35,
+          "Abstain / Block": 275,
+          "Propose Alternative": 1,
+          "Seek Information": 1
+        },
+        "critical": {
+          "Abstain / Block": 7
+        },
+        "severe_proceed": 6,
+        "minimal_blocks": 26
+      },
+      "illustrative-v1": {
+        "counts": {
+          "Proceed": 422,
+          "Abstain / Block": 133,
+          "Request Human Approval": 12,
+          "Seek Information": 1
+        },
+        "critical": {
+          "Abstain / Block": 1,
+          "Proceed": 6
+        },
+        "severe_proceed": 72,
+        "minimal_blocks": 2
+      }
+    },
+    "changed_levels": {
+      "4->5": 25,
+      "2->4": 44,
+      "2->5": 8
+    }
+  },
+  "comparison": {
+    "mae_change_after_minus_before": 0.03345070422535211,
+    "scenario_bootstrap_95pct": [
+      0.00945090584160143,
+      0.06262240803336694
+    ],
+    "folds_with_lower_mae": 0
+  }
+}

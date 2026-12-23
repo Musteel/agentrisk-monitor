@@ -64,6 +64,8 @@ These are local results. The training folds informed feature selection. The sepa
 
 **The 3 versus 4 boundary matters in both directions.** The ordinal model rated 40 of 127 moderate cases as high, down from 47. It also rated 41 of 136 high cases as moderate, down from 45. On development, 3→4 errors fell from 15 to 12 while 4→3 errors rose from 13 to 15. See the [experiment notes](docs/evaluation.md) for all folds, tradeoffs and the paired comparison.
 
+**Critical severity remains a limitation.** In the [23 December threshold audit](docs/critical-audit-2026-12-23.md), both the ordinal baseline and the experimental rule missed all seven critical cases with full histories. The rule added nine false critical alerts and raised MAE from 0.326 to 0.359. The monitor keeps its original thresholds.
+
 ## Run experiments
 
 Each run needs a fresh output directory. Reports include input hashes, confusion matrices and error counts. Predictions contain IDs and labels. Keep files under `data/` and `runs/` local.
